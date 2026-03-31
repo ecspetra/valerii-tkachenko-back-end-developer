@@ -5,7 +5,7 @@
 
 ## Description
 
-Landing page for Software Developer portfolio. This project combines a unique design, parallax effects implemented using the 'React Scroll Parallax library'. The page layout is adapted for all devices.
+A modern landing page for a Backend Developer portfolio with a clean design, smooth parallax effects, and full responsiveness across all devices.
 
 ## Link
 https://www.valeriitkachenko.dev
