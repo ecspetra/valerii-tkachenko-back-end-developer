@@ -9,6 +9,8 @@ const useDecreaseShapeSize = () => {
 	const [isDecreaseShapeSize, setIDecreaseShapeSize] = useState(false)
 
 	useEffect(() => {
+		// Intentionally set after mount so SSR and hydration render the same value
+		// eslint-disable-next-line react-hooks/set-state-in-effect
 		setIDecreaseShapeSize(isSmallDesktop || isWideScreenWithSmallHeight)
 	}, [isSmallDesktop, isWideScreenWithSmallHeight])
 
