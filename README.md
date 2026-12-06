@@ -33,7 +33,7 @@ and it works on every screen size, from phones to wide desktop screens.
 
 ## Tech stack
 
-- [Next.js](https://nextjs.org/) 16 (Pages Router, Turbopack)
+- [Next.js](https://nextjs.org/) 16 (Pages Router, Turbopack, static export)
 - [React](https://react.dev/) 19 and [TypeScript](https://www.typescriptlang.org/)
 - [Tailwind CSS](https://tailwindcss.com/) 3
 - [React Scroll Parallax](https://react-scroll-parallax.damnthat.tv/) and [React Intersection Observer](https://github.com/thebuilder/react-intersection-observer)
@@ -68,37 +68,37 @@ Open http://localhost:3000 in your browser. The page reloads when you edit files
 
 ### Available scripts
 
-| Command         | What it does                                  |
-| --------------- | --------------------------------------------- |
-| `npm run dev`   | Starts the development server with hot reload |
-| `npm run build` | Creates an optimized production build         |
-| `npm run start` | Serves the production build (run `build` first) |
-| `npm run lint`  | Checks the code with ESLint                   |
+| Command         | What it does                                                        |
+| --------------- | ------------------------------------------------------------------- |
+| `npm run dev`   | Starts the development server with hot reload                       |
+| `npm run build` | Builds the static site into the `out/` folder                       |
+| `npm run start` | Serves `out/` locally with [`serve`](https://github.com/vercel/serve) to preview the build (run `build` first) |
+| `npm run lint`  | Checks the code with ESLint                                         |
 
 ## Deployment
 
-The site is fully static, so you can host it anywhere that runs Next.js.
+The project is built as a static export (`output: 'export'` in `next.config.js`).
+`npm run build` writes plain HTML, CSS, JS, fonts and images to `out/`, so any static
+hosting can serve it and no Node.js is needed on the server.
 
-### Vercel (recommended)
+1. Build the site:
 
-1. Push the repository to GitHub.
-2. Import it at [vercel.com/new](https://vercel.com/new). Vercel detects Next.js on its own, so no settings are needed.
-3. Optional: add your own domain under **Project → Settings → Domains**.
+   ```bash
+   npm ci
+   npm run build
+   ```
 
-Every push to `main` then deploys automatically.
+2. Optional: preview the build locally with `npm run start` (prints the local URL).
+3. Upload the **contents** of `out/` to the web root of your static hosting
+   (an Nginx/Caddy server, GitHub Pages, Netlify, Cloudflare Pages, an S3 bucket and so on).
 
-### Your own server
+Notes:
 
-```bash
-npm ci
-npm run build
-npm run start            # serves on port 3000
-# or choose a port:
-npm run start -- -p 8080
-```
-
-Use a process manager such as `pm2` or `systemd` to keep it running, and put a reverse proxy
-(for example Nginx) in front of it for HTTPS.
+- Images are not optimized at request time (`images: { unoptimized: true }`): files from
+  `public/` are served as they are, so keep them reasonably small.
+- `out/404.html` is the "page not found" page. Configure the server to return it for unknown paths.
+- The site expects to be served from the root of the domain. To serve it from a subfolder,
+  set `basePath` in `next.config.js` and rebuild.
 
 ## Project structure
 
